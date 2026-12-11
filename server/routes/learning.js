@@ -67,8 +67,8 @@ router.get('/courses/:id/classroom', async (req, res, next) => {
       `SELECT s.id, s.idx, s.title, s.description, s.starts_at, s.ends_at,
               CASE WHEN sp.id IS NULL THEN 0 ELSE 1 END AS completed
        FROM sessions s
-       LEFT JOIN session_progress sp ON sp.session_id = s.id
-       WHERE sp.user_id = ? AND s.course_id = ?
+       LEFT JOIN session_progress sp ON sp.session_id = s.id AND sp.user_id = ?
+       WHERE s.course_id = ?
        ORDER BY s.idx`,
       [CURRENT_USER_ID, course.id]
     );
